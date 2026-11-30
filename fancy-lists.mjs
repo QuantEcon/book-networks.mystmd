@@ -10,7 +10,7 @@
  *
  *     <div class="fancy-list list-<style> delimiter-<delimiter>">
  *
- * and fancy-lists.css (site.options.style) draws the markers from those
+ * and book.css (site.options.style) draws the markers from those
  * classes, following quantecon-theme.mystmd's styles/lists.css.
  */
 const STYLES = new Set(['lower-alpha', 'upper-alpha', 'lower-roman', 'upper-roman']);
@@ -38,7 +38,7 @@ const plugin = {
   transforms: [
     {
       name: 'wrap-fancy-lists',
-      doc: 'Wrap styled ordered lists in a classed div so fancy-lists.css can draw their markers.',
+      doc: 'Wrap styled ordered lists in a classed div so book.css can draw their markers.',
       stage: 'document',
       plugin: () => (tree) => {
         wrap(tree);

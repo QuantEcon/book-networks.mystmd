@@ -5,7 +5,7 @@ label: c-intro
 
 > Relations are the fundamental fabric of reality.
 >
-> Michele Coscia
+> — Michele Coscia
 
 (s-prelob)=
 ## Motivation

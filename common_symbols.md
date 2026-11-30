@@ -58,12 +58,6 @@ label: c-cs
   - the minimum of $a$ and $b$ (pointwise if they are vectors)
 * - $g \ll h$
   - function (or vector) $g$ is everwhere strictly less than $h$
-```
-````
-
-```{list-table}
-:header-rows: 0
-
 * - $\1$
   - vector of ones or function everywhere equal to one
 * - $\1\{P\}$
@@ -93,3 +87,4 @@ label: c-cs
 * - $f \circ g$
   - the composition of functions $f$ and $g$
 ```
+````

@@ -1,11 +1,32 @@
-/* Fancy ordered-list markers under the stock book-theme (interim, until the
- * QuantEcon book theme renders list style itself).
+/* The web edition's own styles, loaded through site.options.style (one file).
+ * Everything here is interim: it becomes a default of the QuantEcon book
+ * theme (quantecon-theme.mystmd) and is removed when the book moves to it.
+ *
+ *   1. Ordered-list markers
+ *   2. Figure and table captions
+ *   3. Figures in the dark theme
+ */
+
+/* 1. Ordered-list markers ------------------------------------------------
+ *
+ * Fancy ordered-list markers under the stock book-theme.
  *
  * fancy-lists.mjs wraps each styled list in
  *   <div class="fancy-list list-<style> delimiter-<delimiter>">
  * and these rules draw its markers. They follow quantecon-theme.mystmd's
  * styles/lists.css, keyed on the wrapper instead of the <ol>.
  */
+
+/* The theme zeroes the top margin of every top-level block in the article
+ * grid. With the wrapper in place that rule lands on the div, and the <ol>
+ * inside keeps its own top margin on top of the paragraph's bottom margin:
+ * about twice the normal gap above the list (QuantEcon/book-networks.mystmd#16).
+ * Scoped to wrappers that are direct children of the grid, so a list nested
+ * in another list or in a theorem box keeps its spacing. */
+.article-grid > .fancy-list > ol {
+  margin-top: 0;
+}
+
 .fancy-list.list-lower-alpha > ol {
   list-style-type: lower-alpha;
 }
@@ -62,9 +83,21 @@
   content: counter(list-item, upper-roman) ')';
 }
 
-/* Figures are drawn for a white page (TikZ and xfig diagrams, matplotlib
-   plots with transparent backgrounds). If a reader switches to the dark
-   theme, keep them on white so they stay legible. */
+/* 2. Figure and table captions --------------------------------------------
+ *
+ * Print centres them. The theme centres the image but leaves the caption at
+ * the left edge of the text (QuantEcon/book-networks.mystmd#17). Scoped by
+ * kind, so listing captions and quotation attributions are untouched. */
+figure.fig-figure figcaption,
+figure.fig-table figcaption {
+  text-align: center;
+}
+
+/* 3. Figures in the dark theme --------------------------------------------
+ *
+ * Figures are drawn for a white page (TikZ and xfig diagrams, matplotlib
+ * plots with transparent backgrounds). If a reader switches to the dark
+ * theme, keep them on white so they stay legible. */
 html.dark article img {
   background-color: #fff;
 }

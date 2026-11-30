@@ -1,7 +1,7 @@
 version: 1
 project:
   # (i)/(a) list markers: the fork parses them, book-theme renders every
-  # ordered list as 1., 2., ...; this plugin + fancy-lists.css draw the print
+  # ordered list as 1., 2., ...; this plugin + book.css draw the print
   # markers. Copied from QuantEcon/book-dp2's mystmd/.
   plugins:
     - fancy-lists.mjs
@@ -157,7 +157,12 @@ project:
     '\natset': '[ #1 ]'
     '\given': '\, | \,'
     '\fore': '\therefore \quad'
-    '\1': '\mathbb{1}'
+    # Print draws \1 as a double-struck 1 (bbm). KaTeX cannot: its \mathbb
+    # font has no digits, so \mathbb{1} falls back to a plain "1", and the
+    # literal U+1D7D9 glyph has no font metrics. Use two overlapped strokes,
+    # as both DP editions do (QuantEcon/book-dp1#351); the braces keep ^ and _
+    # bound to the whole symbol (\1^\top).
+    '\1': '{1\!\!1}'
     '\me': '\mathrm{e}'
     '\diff': '\mathop{}\!\mathrm{d}'
     '\la': '\langle'
@@ -204,7 +209,7 @@ site:
   # and its next release will not run under the mystmd this edition pins.
   template: https://github.com/QuantEcon/myst-theme/releases/download/qe-v1/book-theme.zip
   options:
-    style: fancy-lists.css
+    style: book.css
     # base_url comes from BASE_URL in the deploy workflow
   parts:
     footer: |
